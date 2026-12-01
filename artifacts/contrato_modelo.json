@@ -1,0 +1,16 @@
+{
+  "kind": "MLP",
+  "enhanced": false,
+  "hidden": 32,
+  "seed": 11,
+  "features": "20_retornos",
+  "window": 20,
+  "asset": "BTCUSDT",
+  "delta": 0.001,
+  "use_sma_filter": false,
+  "model_version": "v1-2026-11",
+  "trained_on_exchange": "MEXC",
+  "execution_rule": "signal close t -> trade open t+1",
+  "first_date": "2019-01-01 00:00:00+00:00",
+  "last_training_label_date": "2024-07-07 00:00:00+00:00"
+}

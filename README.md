@@ -1,40 +1,22 @@
-# Paper Trading · BTC/USDT · v0.01
+# Trading Bot · Entrega final
+Alejandra Bustos Sánchez | Universidad Iberoamericana León
 
-Interfaz web de la práctica **Deep Learning para Finanzas**. Autora: Alejandra Bustos Sánchez.
+Aplicación académica BTC/USDT, exclusivamente paper trading. React + FastAPI + PyTorch + Ollama + SQLite. MEXC se consulta solo para precios y reglas públicas.
 
-La versión v0.01 muestra una cuenta Paper con capital virtual de 50,000 USDT y una serie sintética de cierres diarios de BTC/USDT. Permite seleccionar periodos de 7, 30 o 90 días, consultar cierres individuales y avanzar por las 12 velas de demostración con controles de inicio, pausa, reanudación, detención y reinicio. Los espacios para pronóstico, acción propuesta, riesgo e historial están preparados para una versión posterior.
+## Arranque local (Windows PowerShell)
+1. Descomprimir el ZIP. Abrir una terminal en la carpeta raíz.
+2. `python -m pip install -r requirements.txt`
+3. `Copy-Item .env.example .env` y editar `.env` con dos secretos propios, distintos y aleatorios. No compartirlos. Usar una base SQLite nueva para esta versión.
+4. Instalar Ollama desde https://ollama.com y ejecutar `ollama pull qwen2.5:3b`; mantener Ollama abierto.
+5. `python -m uvicorn agent.backend.app:app --host 127.0.0.1 --port 8000`
+6. En otra terminal: `cd agent/frontend`, `npm install`, `npm run dev`. Abrir http://localhost:5173 y entrar con la clave privada.
+7. Pulsar Iniciar y Procesar vela. Revisar decisión y bitácora. Si una dependencia falla, se pausa. No hay conexión de órdenes reales.
 
-## Tecnologías
+## Evidencia reproducible
+Desde la raíz: `python final_backtest.py` y `python -m pytest -q`. Los datos, predicciones congeladas y pesos vienen de los avances. Los resultados finales están en `artifacts/final_metrics.json`, `final_backtest.csv` y `final_tests.txt`. Los informes previos son históricos, no describen las reglas finales.
 
-| Capa | Estado en v0.01 |
-| --- | --- |
-| Interfaz | React, TypeScript, Vite, CSS, SVG y Lucide. |
-| Datos de la demo | Serie sintética incluida en TypeScript. Se ejecuta en el navegador. |
-| Backend | Pendiente. |
-| LLM local | Pendiente. Ollama está previsto en el protocolo para la fase de integración. |
+## Reglas finales
+Capital 100,000 USDT, comisión 0.1% y deslizamiento 0.05% por lado. Long únicamente: no deuda, apalancamiento ni venta en corto. Señal al cierre t, ejecución simulada a apertura t+1. Entrada cuando pronóstico >0.1%; salida cuando pronóstico <=0.1%, apertura <= stop (2% bajo entrada) o >= take (4% sobre entrada). Salidas antes de nuevas entradas; no reentrada en el mismo ciclo. Tamaño máximo 25% del patrimonio, riesgo objetivo 1% incluyendo costos al stop, limitado al efectivo disponible. Un salto de precio puede superar el riesgo objetivo; los niveles se revisan solo en aperturas, no son órdenes intradía. El límite diario de 3% bloquea entradas cuando se alcanza dentro del día observado; no garantiza pérdidas máximas. LLM propone y explica; el motor determinista valida o sustituye la acción y registra ambas. Las respuestas inválidas pausan el ciclo. No hay evidencia de ejecución Ollama/MEXC en vivo de esta versión; se necesita la prueba local indicada arriba. El backtest usa la política determinista sin invocar Ollama y no representa rentabilidad futura.
 
-## Ejecutar en tu computadora
-
-Requiere [Node.js](https://nodejs.org/) 22.12 o posterior. Abre la carpeta del proyecto en una terminal.
-
-```bash
-npm ci
-npm run dev
-```
-
-Abre la dirección que imprime Vite, normalmente `http://localhost:5173`. Usa **Iniciar demo** para recorrer la muestra. En la gráfica puedes mover el puntero o usar las flechas del teclado.
-
-Para generar la versión estática y revisar el resultado:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Alcance
-
-El dinero y los precios son de muestra. Esta interfaz no se conecta a un exchange ni ejecuta órdenes. El inicio de sesión de la demo significa empezar a recorrer la serie, no autenticarse en un servicio.
-
-## Publicar en GitHub
-
-Crea un repositorio **Public** y sube el contenido de esta carpeta, incluido `package-lock.json`. La etiqueta de Git para esta entrega es `v0.01`. Las carpetas `node_modules` y `dist` se generan localmente y están en `.gitignore`.
+## Resultados fuera de muestra
+428 velas, retorno neto marcado a mercado -4.33%, comprar y mantener -32.40% (valor de liquidación neto), efectivo 0%. Drawdown máximo 11.78%; 96 operaciones cerradas, 41.67% ganadoras; comisiones 4,619.31 USDT. Queda posición abierta al final; no se presenta como liquidada. RMSE 0.022736 frente a referencia cero 0.022534: no supera la referencia predictiva ni al efectivo. No se ajustaron parámetros buscando mejorar el test. Los límites son decisiones de diseño prudenciales, no óptimos comprobados. El objetivo del 100/100 no puede garantizarse con estos resultados.

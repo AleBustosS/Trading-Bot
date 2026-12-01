@@ -1,0 +1,2 @@
+filas_entrada,fechas_invalidas,fechas_duplicadas,orden_original_incorrecto,precios_invalidos,filas_validas,inicio,fin,faltantes_por_campo
+2869,0,0,False,0,2869,2019-01-01T00:00:00+00:00,2026-11-09T00:00:00+00:00,"{'date': 0, 'open': 0, 'high': 0, 'low': 0, 'close': 0, 'volume': 0, 'close_time': 0, 'quote_volume': 0}"

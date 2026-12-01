@@ -1,0 +1,5 @@
+fallo,respuesta,detalle
+conjunto_vacio,DETENIDO,Conjunto vacío: no se permite entrenar
+fecha_duplicada,RECUPERADO,1 fila detectada y excluida; verificación True
+precio_invalido,RECUPERADO,1 fila detectada y excluida; verificación True
+dimension_incorrecta,DETENIDO,"Dimensiones inválidas: recibido (3, 19), y=(3,); esperado (n,20) y (n,)"

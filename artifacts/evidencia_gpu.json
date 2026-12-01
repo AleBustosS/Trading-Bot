@@ -1,0 +1,19 @@
+{
+  "GPU": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "CUDA": "13.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "cuda_tensor_device": "cuda:0",
+  "cuda_tensor_result": 328350.0,
+  "fecha_utc": "2026-11-10T23:31:39.641163+00:00",
+  "batch": 64,
+  "epochs_max": 35,
+  "patience": 6,
+  "seeds": [
+    11,
+    29,
+    47
+  ]
+}

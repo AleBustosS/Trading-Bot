@@ -1,0 +1,22 @@
+{
+  "estado": {
+    "cash": 100000.0,
+    "position": 0,
+    "r_recent": "conocidos hasta t",
+    "forecast": 0.02,
+    "vol20": 0.015
+  },
+  "accion": "COMPRAR",
+  "open_t1_ejemplo": 100.0,
+  "cost_buy": 99.9000999000999,
+  "units": 999.0009990009991,
+  "close_t1_ejemplo": 102.0,
+  "equity_t1_before_sale": 101898.1018981019,
+  "reward_t1": 1898.1018981019006,
+  "new_state": {
+    "cash": 0,
+    "position": 999.0009990009991,
+    "equity": 101898.1018981019
+  },
+  "nota": "Precios 100 y 102 son únicamente un ejemplo didáctico, NO observaciones de mercado."
+}

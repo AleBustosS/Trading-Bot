@@ -1,0 +1,100 @@
+{
+  "finish_utc": "2026-11-10T23:32:03.298302+00:00",
+  "split": [
+    {
+      "conjunto": "TR",
+      "n": 1993,
+      "inicio_objetivo": "2019-01-22 00:00:00+00:00",
+      "fin_objetivo": "2024-07-07 00:00:00+00:00"
+    },
+    {
+      "conjunto": "VA",
+      "n": 427,
+      "inicio_objetivo": "2024-07-08 00:00:00+00:00",
+      "fin_objetivo": "2025-09-07 00:00:00+00:00"
+    },
+    {
+      "conjunto": "TE",
+      "n": 428,
+      "inicio_objetivo": "2025-09-08 00:00:00+00:00",
+      "fin_objetivo": "2026-11-09 00:00:00+00:00"
+    }
+  ],
+  "VA_candidates": {
+    "Cero": {
+      "MAE": 0.017210324027520547,
+      "RMSE": 0.024366320934160145,
+      "direccion": 0.0
+    },
+    "Lineal": {
+      "MAE": 0.01722225546836853,
+      "RMSE": 0.0242131032917462,
+      "direccion": 0.5199063231850117
+    },
+    "MLP": {
+      "MAE": 0.017246395349502563,
+      "RMSE": 0.024186729357499707,
+      "direccion": 0.5199063231850117
+    },
+    "LSTM": {
+      "MAE": 0.01722034439444542,
+      "RMSE": 0.024286775172549027,
+      "direccion": 0.5245901639344263
+    }
+  },
+  "chosen": {
+    "kind": "MLP",
+    "enhanced": false,
+    "hidden": 32,
+    "seed": 11,
+    "features": "20_retornos",
+    "window": 20,
+    "asset": "BTCUSDT",
+    "delta": 0.001,
+    "use_sma_filter": false,
+    "model_version": "v1-2026-11",
+    "trained_on_exchange": "MEXC",
+    "execution_rule": "signal close t -> trade open t+1",
+    "first_date": "2019-01-01 00:00:00+00:00",
+    "last_training_label_date": "2024-07-07 00:00:00+00:00"
+  },
+  "TE_strategy": {
+    "net_return": -0.301811666481249,
+    "max_drawdown": -0.45924268417318326,
+    "operations": 84,
+    "closed_trades": 42,
+    "win_rate": 0.5,
+    "fees_total": 6294.67389267886,
+    "final_equity": 69818.8333518751
+  },
+  "TE_BH": {
+    "net_return": -0.3233561402395595,
+    "max_drawdown": -0.5296168161516468,
+    "operations": 2,
+    "closed_trades": 1,
+    "win_rate": 0.0,
+    "fees_total": 167.6322179942381,
+    "final_equity": 67664.38597604405
+  },
+  "future_prediction": 0.0023947394853872433,
+  "GPU": {
+    "GPU": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "CUDA": "13.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "cuda_tensor_device": "cuda:0",
+    "cuda_tensor_result": 328350.0,
+    "fecha_utc": "2026-11-10T23:31:39.641163+00:00",
+    "batch": 64,
+    "epochs_max": 35,
+    "patience": 6,
+    "seeds": [
+      11,
+      29,
+      47
+    ]
+  },
+  "warning": "Sin obligación matemática de superar 20%; NO optimizar sobre TE."
+}

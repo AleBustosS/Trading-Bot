@@ -1,0 +1,11 @@
+{
+  "selected_model": "MLP",
+  "base_VA_choice": "MLP",
+  "feature_version": "20_retornos",
+  "use_sma_filter": false,
+  "delta": 0.001,
+  "fee_academic": 0.001,
+  "capital_academic": 100000,
+  "test_not_used_for_selection": true,
+  "chosen_by": "RMSE_VA y retorno neto VA (empate menor drawdown)"
+}

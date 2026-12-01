@@ -1,0 +1,29 @@
+{
+  "strategy": {
+    "net_return": -0.301811666481249,
+    "max_drawdown": -0.45924268417318326,
+    "operations": 84,
+    "closed_trades": 42,
+    "win_rate": 0.5,
+    "fees_total": 6294.67389267886,
+    "final_equity": 69818.8333518751
+  },
+  "buy_and_hold": {
+    "net_return": -0.3233561402395595,
+    "max_drawdown": -0.5296168161516468,
+    "operations": 2,
+    "closed_trades": 1,
+    "win_rate": 0.0,
+    "fees_total": 167.6322179942381,
+    "final_equity": 67664.38597604405
+  },
+  "cash": {
+    "net_return": 0.0,
+    "max_drawdown": 0.0,
+    "operations": 0,
+    "closed_trades": 0,
+    "win_rate": null,
+    "fees_total": 0.0,
+    "final_equity": 100000.0
+  }
+}
