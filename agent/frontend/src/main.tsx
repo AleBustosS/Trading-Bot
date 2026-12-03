@@ -2,8 +2,8 @@ import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 type Status={status:{running:string;cash:number;quantity:number;last_equity:number};last_decision?:{candle:string;forecast:number;proposed:string;final_action:string;justification:string;latency_ms:number;equity:number}|null;symbol:string;risk:{max_exposure:number;max_daily_loss:number;max_age_hours:number;stop_loss:number;take_profit:number;risk_per_trade:number;fee:number;slippage:number};mode:string;real_orders_enabled:boolean};
-const actionLabel=(a?:string)=>({BUY:'COMPRAR',SELL:'VENDER',HOLD:'MANTENER'}[a as 'BUY'|'SELL'|'HOLD']||a||'—');
-function reasonText(raw?:string){if(!raw)return 'Aún no hay una propuesta.';try{const x=JSON.parse(raw);return typeof x.reason==='string'?x.reason:raw}catch{return raw}}
+const actionLabel=(a?:string)=>({BUY:'COMPRAR',SELL:'VENDER',HOLD:'MANTENER',KEEP_POSITION:'MANTENER POSICIÓN'}[a as 'BUY'|'SELL'|'HOLD'|'KEEP_POSITION']||a||'—');
+function reasonText(raw?:string){if(!raw)return 'Aún no hay una propuesta.';try{const x=JSON.parse(raw);return typeof x.llm_reason==='string'?x.llm_reason:typeof x.reason==='string'?x.reason:'Consulta la acción validada y la bitácora.'}catch{return raw}}
 function responseText(x:any){if(x.skipped==='duplicate')return 'Vela '+x.date+' ya procesada: se evita duplicar operaciones.';if(x.skipped==='not running')return 'Inicia el agente antes de procesar.';if(x.skipped)return 'Ciclo omitido: '+x.skipped;if(x.running)return 'Estado actualizado: '+x.running;return 'Ciclo completado. Consulta la decisión y la bitácora.'}
 function App(){
  const [key,setKey]=useState(''),[logged,setLogged]=useState(false),[status,setStatus]=useState<Status|null>(null);
